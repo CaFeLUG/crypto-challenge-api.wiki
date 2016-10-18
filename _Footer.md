@@ -1,1 +1,1 @@
-*CaFeLUG Crypto Challenge* GNU GPL v3.0+ | Contribute and share :)
+*CaFeLUG Crypto Challenge* GNU FDL v1.3+ | Contribute and share :)

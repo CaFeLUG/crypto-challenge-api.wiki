@@ -1,6 +1,4 @@
-# CCC API
-
-Documentación de la API.
+# Recursos de la API
 
 ## Recursos no autenticados
 
@@ -33,18 +31,6 @@ Method | Resource | Request | Response | Description
 GET | /errors/ | - | `["<error id>"]` | List of Error codes.
 GET | /errors/[error id] | - | `{"type":"...","description":"..."}` | Details for a given Error code.
 
-### Detalles
-
-Un concurso (Contest) es un ciclo de desafíos (Challenges), que tiene una fecha de inicio, una duración determinada y un ID único. Puede obtenerse una lista de reglas si está definida.
-
-Cada desafío de la colección de desafíos (Challenges) posee un ID, único entre todos los concursos. Nótese que no todos los desafíos pueden estar disponibles para el actual concurso, sino los listados en /contests/current/challenges.  Los puntos otorgados por cada desafío suman para el total del usuario, así como para el subtotal del concurso. Solo pueden resolverse los desafíos una vez.
-
-El nombre de usuario puede ser cualquier identificador único (como dirección de email) mayor a 4 letras. La contraseña debe tener al menos 12 caracteres de longitud y estar compuesto por, al menos, letras minúsculas y números. Cuando un usuario inicia sesión o se registra durante un concurso, automáticamente estará participando del mismo. Pueden consultarse los usuarios participando del concurso actual mediante /contests/current/users
-
-Al resolver correctamente un desafío (Challenge), se obtiene una prueba (proof) del hecho. La prueba es un string hexadecimal de 32 caracteres que se forma con una llave del sistema, el nombre del usuario y el ID del desafío. Pseudocódigo: `proof = hmac_blake2b(data='USERNAME + CHALLENGE_ID', key='SYSTEM_PROOF_KEY', size='32')`.
-
-Siempre que una consulta de error, devolverá un objeto del tipo `{"error":"<error id>"}`, con el que puede consultarse a /errors/[error id] para tener más información.
-
 ## Tabla de recursos autenticados
 
 User must be logged in. Valid session JWT must be in the request header as `Authorization: JWT <token>`.
@@ -53,47 +39,3 @@ Method | Resource | Request | Response | Description
 ------ | ------ | ------- | -------- | -----------
 POST | /challenges/[challenge id] | `{"solution":"..."}` | `{"proof":"..."}` | Sends the solution for the selected challenge. If it is correct, a proof-of-solved hash is returned (can be used as proof that the solution was obtained). If it's not correct, an error is returned.
 
-## Ejemplos
-
-Un usuario desea ver la tabla de puntajes para el actual concurso y cuánto tiempo falta para que termine el mismo. Luego, se registra y envía una solución.
-
-1. Tabla de puntajes  
-
-    Obtener puntajes: `$scores = GET /contests/current/scores`.  
-
-2. Determinar cuánto tiempo falta para el fin del concurso
-
-    Obtener datos del concurso: `$contest = GET /contests/current`.
-    Calcular tiempo restante: `$timeleft = ($contest['started'] + $contest['lifespan']) - time()`.
-
-3. Registrar usuario
-
-    Enviar contraseña: `POST /users/nuevousuario {'password':'secret'}`.
-
-4. Enviar solución
-
-    Solución para en desafío ID ac5569 (ejemplo) `POST /challenges/ac5569 {'solution':'rot13'}`.
-
-----
-
-Un usuario consulta su tabla de puntos para el concurso actual.
-
-1. Tabla de puntos
-
-    Obtener tabla para el usuario: `$user = GET /users/usuario/contests/current`.
-
-----
-
-Determinar qué desafíos quedan aún sin resolver para el concurso actual.
-
-1. Concurso actual
-
-    Obtener ID del concurso actual: `$contestId = GET /contests/current['id']`.
-
-2. Desafíos
-
-    Obtener desafíos para el concurso actual: `$challenges = GET /contests/current/challenges`.
-
-3. Desafíos no resueltos
-
-    Obtener desafíos resueltos para el concurso actual: `for $challenge in $challenges: do $unsolved[] = $challenge if ($contestId not in GET /challenges/$challenge/contests)`.
