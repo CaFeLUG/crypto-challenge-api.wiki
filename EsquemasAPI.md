@@ -14,11 +14,11 @@ Los *Users* resuelven *Challenges* para sumar puntos durante un *Contest*. Fuera
 
 Los *Challenges* poseen un ID único (sin importar el *Contest*), nombre, puntaje otorgado al resolverlo, descripción y - opcionalmente - un listado de ayudas. Al resolver uno, no importa en qué *Contest* se encuentre, el *User* sumará puntos de ese *Challenge*. A modo de histórico, se identifica el *Contest* durante el cual el *User* lo resolvió. Si otro *Contest* futuro usase el mismo *Challenge*, al participar el *User* sumaría automáticamente los puntos correspondientes.
 
-Para enviar soluciones de *Challenges*, el *User* debe estar registrado/con sesión iniciada. En el momento que lo hace, automáticamente está participando del *Contest* actual, que de no existir, no puede enviar soluciones.
+Para enviar soluciones de *Challenges*, el *User* debe estar registrado/con sesión iniciada. En el momento que lo hace, automáticamente está participando del *Contest* actual, que de no existir, no puede enviar soluciones. La API debe limitar los reintentos fallidos a los efectos de no permitir un ataque por fuerza bruta. Por ejemplo cada 5 reintentos, 1h de penalización.
 
 Al resolver correctamente un *Challenge*, el sistema devuelve un token verificador que se utiliza para validar dicha situación, en caso de falla u otra situación desfaborable al usuario o al sistema. Este token es un string hexadecimal de 32 caracteres que se forma con una llave y token del sistema, el nombre del usuario y el ID del desafío. Pseudocódigo: `proof = hmac_blake2b(data='SYSTEM_PROOF_TOKEN + USERNAME + CHALLENGE_ID', key='SYSTEM_PROOF_KEY', size='32')`.
 
-Siempre que se produzca un error, cualquier sea, la respuesta será un código único de error, en la forma `{"error":"<error id>"}`. Debe consultarse al recurso *Errors* para determinar su significado.
+Siempre que se produzca un error, cualquiera sea, la respuesta será un código único de error, en la forma `{"error":"<error id>"}`. Debe consultarse al recurso *Errors* para determinar su significado.
 
 ## Esquema del recurso *Contests*
 
