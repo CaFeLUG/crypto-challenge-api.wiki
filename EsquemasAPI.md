@@ -8,7 +8,7 @@ A grandes rasgos, los esquemas son:
 * existen *Challenges*
 * existen *Contests*
 
-Los *Contests* están formados por un grupo de *Users* participantes y *Challenges* a resolver. Un *Contest* tiene un ID único, tiempo de inicio, duración, fin y un listado de reglas a cumplir por los participantes (estas reglas no se aplican a nivel sistema, sino a nivel humano). El *Contest* actual recibe un nombre especial: *current*, sin alterar su ID.
+Los *Contests* están formados por un grupo de *Users* participantes y *Challenges* a resolver. Un *Contest* tiene un ID único, inicio, duración y un listado de reglas a cumplir por los participantes (estas reglas no se aplican a nivel sistema, sino a nivel humano). El *Contest* actual recibe un nombre especial: *current*, sin alterar su ID. En este, la suma de inicio + duración será inferior al tiempo actual.
 
 Los *Users* resuelven *Challenges* para sumar puntos durante un *Contest*. Fuera de un *Contest*, no se aceptan soluciones para los *Challenges*.
 
@@ -16,7 +16,7 @@ Los *Challenges* poseen un ID único (sin importar el *Contest*), nombre, puntaj
 
 Para enviar soluciones de *Challenges*, el *User* debe estar registrado/con sesión iniciada. En el momento que lo hace, automáticamente está participando del *Contest* actual, que de no existir, no puede enviar soluciones.
 
-Al resolver correctamente un *Challenge*, el sistema devuelve un token verificador que se utiliza para validar dicha situación, en caso de falla u otra situación desfaborable al usuario o al sistema. Este token es un string hexadecimal de 32 caracteres que se forma con una llave del sistema, el nombre del usuario y el ID del desafío. Pseudocódigo: `proof = hmac_blake2b(data='USERNAME + CHALLENGE_ID', key='SYSTEM_PROOF_KEY', size='32')`.
+Al resolver correctamente un *Challenge*, el sistema devuelve un token verificador que se utiliza para validar dicha situación, en caso de falla u otra situación desfaborable al usuario o al sistema. Este token es un string hexadecimal de 32 caracteres que se forma con una llave y token del sistema, el nombre del usuario y el ID del desafío. Pseudocódigo: `proof = hmac_blake2b(data='SYSTEM_PROOF_TOKEN + USERNAME + CHALLENGE_ID', key='SYSTEM_PROOF_KEY', size='32')`.
 
 Siempre que se produzca un error, cualquier sea, la respuesta será un código único de error, en la forma `{"error":"<error id>"}`. Debe consultarse al recurso *Errors* para determinar su significado.
 
@@ -24,9 +24,8 @@ Siempre que se produzca un error, cualquier sea, la respuesta será un código �
 
     id:             Unique identifier among Contests.
     name:           Friendly Contest name.
-    started:        Unix timestamp of the start time.
+    begin:          Unix timestamp of the start time.
     lifespan:       Duration of the Contest, in seconds.
-    finished:       Unit timestamp of the finish time.
     rules:          [Optional] List of human rules for 
                     the Contest.
     users:          List of Users participating in the 

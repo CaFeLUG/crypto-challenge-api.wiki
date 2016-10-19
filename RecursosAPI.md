@@ -21,7 +21,7 @@ GET | /challenges/[challenge id]/contests/ | - | `["<contest id>"]` | List of Co
 Method | Resource | Request | Response | Description
 ------ | ------ | ------- | -------- | -----------
 GET | /contests/ | - | `["<contest id>"]` | List of all Contests IDs.
-GET | /contests/[contest id] | - | `{"id":"<contest id>","name":"...","started":"<timestamp>","finished":"<timestamp>","lifespan":"<seconds>","rules":["..."]}` | Information about a contest. If the contest is ongoing, *finished* is empty. `contest id` can be *current* for the current contest, if any.
+GET | /contests/[contest id] | - | `{"id":"<contest id>","name":"...","begin":"<timestamp>","lifespan":"<seconds>","rules":["..."]}` | Information about a contest. `contest id` can be *current* for the current contest, if any.
 GET | /contests/[contest id]/users/ | - | `["<username>"]` | List of usernames participating in a particular Contest. `contest id` can be *current* for the current contest, if any.
 GET | /contests/[contest id]/challenges/ | - | `["<challenge id>"]` | List of Challenges IDs for a particular Contest. `contest id` can be *current* for the current contest, if any.
 GET | /contests/[contest id]/scores/ | - | `{"<username>":"<score>"}` | Collection of total scores per user for the given Contest. `contest id` can be *current* for the current contest, if any.
