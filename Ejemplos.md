@@ -8,8 +8,8 @@ Un usuario desea ver la tabla de puntajes para el actual concurso y cuánto tiem
 
 2. Determinar cuánto tiempo falta para el fin del concurso
 
-    Obtener datos del concurso: `$contest = GET /contests/current`.
-    Calcular tiempo restante: `$timeleft = ($contest['started'] + $contest['lifespan']) - time()`.
+    Obtener datos del concurso: `$contest = GET /contests/current`.  
+    Calcular tiempo restante: `$timeleft = ($contest['begin'] + $contest['lifespan']) - time()`.
 
 3. Registrar usuario
 
